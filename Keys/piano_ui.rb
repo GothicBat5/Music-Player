@@ -1,6 +1,5 @@
 # piano_ui.rb
 # Handles all canvas drawing for the piano:
-
 require 'fox16'
 include Fox
 require_relative 'piano_keys'
@@ -9,8 +8,6 @@ require_relative 'piano_style'
 module PianoUI
 
   include PianoStyle
-
-  # Module-level shorthand (can't assign constants inside methods in Ruby)
   S = PianoStyle
 
   def self.build_key_rects
@@ -31,11 +28,6 @@ module PianoUI
       white_x += WHITE_KEY_WIDTH
     end
 
-
-    # The "anchor" white key for each black key:
-    #   C# anchors to C,  D# anchors to C (offset spans C+D),
-    #   F# anchors to F,  G# anchors to F, A# anchors to F
-
     current_white_x = 0
     PianoKeys::ALL_KEYS.each do |k|
       if k[:type] == :white
@@ -45,10 +37,6 @@ module PianoUI
 
         note = k[:note]
 
-        # Offset from the white key that immediately precedes this black key
-        # C# is 60% into C, so offset from C's left edge
-        # D# is 40% into D, but we need its absolute x
-        # Easiest: offset from the white key to its left (current_white_x - WHITE_KEY_WIDTH)
         left_white_x = current_white_x - WHITE_KEY_WIDTH
         frac = case note
                when "C#" then 0.60
@@ -166,8 +154,6 @@ module PianoUI
 
     dc.foreground = S::COLOR_FRAME
     dc.fillRectangle(0, 0, S::WINDOW_WIDTH, frame_y)
-
-
     dc.foreground = S::COLOR_FRAME_LIGHT
     dc.fillRectangle(0, frame_y - 3, S::WINDOW_WIDTH, 3)
 
