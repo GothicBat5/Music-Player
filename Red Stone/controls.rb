@@ -1,5 +1,4 @@
 # frozen_string_literal: true
-
 require 'fox16'
 require_relative 'theme'
 include Fox
@@ -11,7 +10,6 @@ class Controls < FXVerticalFrame
 
   def initialize(parent, app)
     super(parent, LAYOUT_FILL_X | FRAME_NONE, padTop: 0, padBottom: 0, padLeft: 0, padRight: 0, vSpacing: 10)
-
     build_progress_row(app)
     build_button_row(app)
     build_volume_row(app)
